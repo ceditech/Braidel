@@ -5,7 +5,7 @@
 > [`src/lib/roadmap.ts`](../src/lib/roadmap.ts). This markdown is a point-in-time
 > snapshot — regenerate it when the roadmap changes.
 
-**Overall: ~88% complete** (125 done · 4 in progress · 15 pending of 144) · Legend: ✅ Done · 🔄 In progress · ⬜ Pending · ⛔ Blocked
+**Overall: ~88% complete** (126 done · 4 in progress · 15 pending of 145) · Legend: ✅ Done · 🔄 In progress · ⬜ Pending · ⛔ Blocked
 
 > All work follows the [STABLE Framework](../STABLE_FRAMEWORK.md) — surgical &
 > SOLID, testable & traceable, architecture-aligned & available, balanced for
@@ -24,7 +24,7 @@
 
 | Phase | Focus | Done | In progress | % |
 |-------|-------|------|--------------|---|
-| **Phase 1** | Workforce & Staffing | 78 / 89 | 1 | ~88% |
+| **Phase 1** | Workforce & Staffing | 79 / 90 | 1 | ~88% |
 | **Phase 2** | Client Booking | 21 / 21 | 0 | 100% |
 | **Phase 3** | Online Payments | 6 / 7 | 1 | ~93% |
 | **Phase 4** | Reputation & Verification | 20 / 26 | 2 | ~81% |
@@ -290,7 +290,8 @@ _Launch gates and operational risk, ordered by risk (from the November 9, 2026 a
 | ✅ | Isolate local development from the production database (Neon dev branch + script guards) | High | 1 | Neon project Braidel now has two branches: production and development (a copy-on-write fork created November 9, 2026). Local .env.local points at development and lists the production hostname in BRAIDEL_PRODUCTION_DB_HOSTS. src/db/safety.ts makes db:seed and verify:booking refuse production hosts (direct or pooled), refuse when the list is unset, and refuse in a production environment; npm run db:target reports the target and db:migrate prints it first. Verified: guard paths, db:migrate and verify:booking on development, and a canary write to development that was absent from production. |
 | ✅ | Point Vercel Preview deployments at the development database | High | 1 | Done November 10, 2026: DATABASE_URL is now two Vercel variables, Production (Neon production branch) and Preview (Neon development branch), both Sensitive. Verified on the PR #14 preview: it showed a change made only in the development database while braidel.com did not. Preview still shares the Clerk development keys, which is handled by the Clerk production item. |
 | ✅ | Give the development branch its own database password | High | 1 | A Neon branch inherits its parent's role passwords, so development initially shared production's neondb_owner password. Reset on November 9, 2026 (development branch only) and .env.local refreshed. Verified with a script that never prints credentials: the two passwords differ, the development password is rejected by the production host, and each credential works on its own host. |
-| ⬜ | Rotate the production database password | Medium | 1 | The production connection string was printed once into a local assistant session transcript on November 9, 2026. Rotating it requires updating the Vercel Production DATABASE_URL and redeploying, so schedule it deliberately. |
+| ✅ | Rotate the production database password | Medium | 1 | Done November 12, 2026 (UTC). Reset neondb_owner on the Neon production branch, updated the Vercel Production DATABASE_URL (direct, non-pooled host) and redeployed. Verified: Neon shows the password changed at 01:27 UTC (previously June 9), 14 public pages return 200, the unsigned webhook returns 400, no error logs, and the owner confirmed admin portal and braider listings on production. Database-backed routes were likely failing for about 9 minutes between reset and redeploy; Vercel instant rollback cannot help after a password reset. |
+| ⬜ | Fix admin redirect loop for admins missing from the allowlist | Medium | 1 | An admin-role user who is not in BRAIDEL_ADMIN_EMAILS loops between /dashboard and /dashboard/admin (ERR_TOO_MANY_REDIRECTS): dashboard/page.tsx redirects on role alone while requireMarketplaceAdmin redirects back. Found on Preview on November 10, 2026, where the variable was Production-only (it is now Production and Preview). |
 | ✅ | Re-link existing accounts by verified email when the Clerk instance changes | High | 1 | src/lib/clerk-link-domain.ts decides link/insert/conflict; clerk-sync.ts relinkClerkIdentityByEmail attaches a new Clerk ID to the existing user row with the same VERIFIED email (never unverified or deleted rows), keeping role, onboarding and history. Used by the webhook sync, the first sign-in miss in requireOnboardedUser, and the onboarding route. Verified: npm run verify:clerk-link (6 rule cases) and a throwaway-row check on the development branch (conflict when unverified, link when verified with role preserved, idempotent repeat, unknown email unchanged). |
 | ✅ | Clerk production instance + identity webhook | High | 1 | Done November 10, 2026. braidel.com now uses the Clerk production instance (DNS verified in GoDaddy, SSL issued, Google + email sign-in), Production and Preview have separate Clerk keys, and /api/webhooks/clerk is active with a Production-only signing secret. Verified: live key on the deployed page, admin sign-in with role preserved via the verified-email re-link, and a disposable-user lifecycle (created, updated, deleted all delivered; Neon row tombstoned). Open follow-ups: turn off the unused Username requirement, retire the old development Clerk app, audit leftover development-era accounts, and Vercel Hobby keeps runtime logs for one hour only. |
 | ✅ | Patch dependency vulnerabilities | High | 1 | Done November 10, 2026. npm audit --omit=dev went from 11 advisories (1 critical, 9 high, 1 moderate) to 0. PR A: in-range updates (undici, nanoid, source-map-js, baseline-browser-mapping, @vercel/blob 2.9.0, @vercel/oidc) plus an npm override pinning @vercel/cli-config to 0.3.8 (remove once @vercel/blob depends on a fixed @vercel/oidc). PR B: Next.js and eslint-config-next 16.2.7 to 16.4.6, which also moved postcss and sharp to fixed versions. Verified: tsc, lint baseline, build, clerk-link checks, production-mode smoke test, booking lifecycle on the development database, and a clean production audit. Dev-only tooling advisories are tracked separately. |
@@ -685,3 +686,9 @@ _Defects reported in manual QA (screenshots in docs/Issues/); none scheduled yet
   build, clerk-link and booking checks, and a production-mode smoke test. A new
   low-priority item tracks the 14 dev-only tooling advisories. Overall: ~88%
   (125 done · 4 in progress · 15 pending of 144).
+
+- **November 12, 2026 (item 4 complete: production password rotation):** Reset
+  the Neon production password, updated the Vercel Production `DATABASE_URL`
+  and redeployed. Verified as recorded in the release checklist. Added a
+  follow-up for the admin redirect loop. Overall: ~88% (126 done · 4 in
+  progress · 15 pending of 145).

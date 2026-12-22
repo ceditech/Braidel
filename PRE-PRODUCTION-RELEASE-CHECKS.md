@@ -20,8 +20,8 @@ Treat the facts below as the starting point for every gate in this document.
   (a fork of `production`), and `db:seed`/`verify:booking` refuse production
   hosts, and the two branches have separate passwords. Vercel now has separate
   `DATABASE_URL` values: Production uses `production`, Preview uses `development`
-  (verified November 10, 2026). **Still open:** the production password still
-  needs rotating. Seeded demo accounts are still present in the production data (an
+  (verified November 10, 2026). The production password was rotated on November
+  12, 2026. Seeded demo accounts are still present in the production data (an
   admin show/hide toggle is planned).
 - **Clerk:** production now uses the Clerk production instance (November 10,
   2026) and the identity webhook is active. Existing accounts are re-linked by
@@ -125,10 +125,15 @@ Production must not launch until every item in this section is complete.
       reset on November 9, 2026. Verified: passwords differ, the development
       password is rejected by the production host, and each credential works on
       its own host.)*
-- [ ] Rotate the production database password. *(The production connection
-      string was printed once into a local assistant session transcript on
-      November 9, 2026. Rotating requires updating the Vercel Production
-      `DATABASE_URL` and redeploying.)*
+- [x] Rotate the production database password. *(Done November 12, 2026 (UTC).
+      Neon shows `neondb_owner` changed at 01:27 UTC; 14 public pages returned
+      200, the unsigned webhook 400, no error logs; the owner confirmed the
+      admin portal and braider listings. Procedure: reset the password on the
+      Neon `production` branch, paste the direct (not pooled) connection string
+      into the Vercel Production `DATABASE_URL`, redeploy, verify. Expect
+      database routes to fail between reset and redeploy (about 9 minutes this
+      time). Instant rollback does not help, because older deployments hold the
+      old password.)*
 - [ ] Confirm all committed Drizzle migrations apply cleanly in a
       production-equivalent environment.
 - [ ] Apply migration `0009_striped_black_knight.sql` to the production database
