@@ -5,7 +5,7 @@
 > [`src/lib/roadmap.ts`](../src/lib/roadmap.ts). This markdown is a point-in-time
 > snapshot — regenerate it when the roadmap changes.
 
-**Overall: ~89% complete** (127 done · 4 in progress · 14 pending of 145) · Legend: ✅ Done · 🔄 In progress · ⬜ Pending · ⛔ Blocked
+**Overall: ~89% complete** (127 done · 5 in progress · 13 pending of 145) · Legend: ✅ Done · 🔄 In progress · ⬜ Pending · ⛔ Blocked
 
 > All work follows the [STABLE Framework](../STABLE_FRAMEWORK.md) — surgical &
 > SOLID, testable & traceable, architecture-aligned & available, balanced for
@@ -24,7 +24,7 @@
 
 | Phase | Focus | Done | In progress | % |
 |-------|-------|------|--------------|---|
-| **Phase 1** | Workforce & Staffing | 80 / 90 | 1 | ~89% |
+| **Phase 1** | Workforce & Staffing | 80 / 90 | 2 | ~90% |
 | **Phase 2** | Client Booking | 21 / 21 | 0 | 100% |
 | **Phase 3** | Online Payments | 6 / 7 | 1 | ~93% |
 | **Phase 4** | Reputation & Verification | 20 / 26 | 2 | ~81% |
@@ -296,7 +296,7 @@ _Launch gates and operational risk, ordered by risk (from the November 9, 2026 a
 | ✅ | Clerk production instance + identity webhook | High | 1 | Done November 10, 2026. braidel.com now uses the Clerk production instance (DNS verified in GoDaddy, SSL issued, Google + email sign-in), Production and Preview have separate Clerk keys, and /api/webhooks/clerk is active with a Production-only signing secret. Verified: live key on the deployed page, admin sign-in with role preserved via the verified-email re-link, and a disposable-user lifecycle (created, updated, deleted all delivered; Neon row tombstoned). Open follow-ups: turn off the unused Username requirement, retire the old development Clerk app, audit leftover development-era accounts, and Vercel Hobby keeps runtime logs for one hour only. |
 | ✅ | Patch dependency vulnerabilities | High | 1 | Done November 10, 2026. npm audit --omit=dev went from 11 advisories (1 critical, 9 high, 1 moderate) to 0. PR A: in-range updates (undici, nanoid, source-map-js, baseline-browser-mapping, @vercel/blob 2.9.0, @vercel/oidc) plus an npm override pinning @vercel/cli-config to 0.3.8 (remove once @vercel/blob depends on a fixed @vercel/oidc). PR B: Next.js and eslint-config-next 16.2.7 to 16.4.6, which also moved postcss and sharp to fixed versions. Verified: tsc, lint baseline, build, clerk-link checks, production-mode smoke test, booking lifecycle on the development database, and a clean production audit. Dev-only tooling advisories are tracked separately. |
 | ⬜ | Triage dev-tooling dependency advisories (npm audit, dev only) | Low | 1 | After the production audit reached 0 (November 10, 2026), npm audit including dev dependencies still lists 14 (11 moderate, 3 high): the drizzle-kit/esbuild chain, typescript-eslint, brace-expansion, browserslist, and js-yaml. None are shipped to production. The suggested npm audit fix --force would downgrade drizzle-kit to 0.18.1, so use targeted in-range updates instead. |
-| ⬜ | Automated test suite (domain unit tests + smoke tests) | High | 1 | No test runner is installed; regression protection is manual QA plus three ad hoc scripts/verify-*.ts files. Start with unit tests for payments-domain, booking-availability, review-reminders, and the CMS sanitizer, then a small Playwright smoke suite for the public routes. |
+| 🔄 | Automated test suite (domain unit tests + smoke tests) | High | 1 | PR A done December 23, 2026: npm test runs 22 unit tests (node:test + tsx, no new dependencies) for payment splits, booking availability, Clerk re-linking, review reminder timing and the CMS sanitizer; the last two rules moved unchanged into src/lib/review-reminder-domain.ts and cms-sanitize.ts. .github/workflows/ci.yml runs type-check and tests on pull requests. Remaining (PR B): Playwright smoke tests for the public routes. |
 | ⬜ | Error monitoring, uptime alerting, and rate limiting | High | 1 | None exist. Add runtime error monitoring and uptime checks, and rate-limit public and write routes (applications, messages, onboarding, portfolio upload). |
 | ⬜ | Clear lint debt | Medium | 1 | npm run lint exits with 2 errors and 60 warnings. Both errors are in the Braidel Design System/ reference folder, which is not part of the app; exclude it from lint or fix it so CI can require a clean lint. |
 | ⬜ | Admin toggle to show or hide seeded demo profiles on public pages | Medium | 4 | Seeded demo braiders and salons (clerk_id starting 'seed_') currently appear next to real profiles in public discovery. Decision (November 9, 2026): keep them as demo content for now, but give admins a switch to hide them (production-like checks) or display them (testing). Needs a small persisted settings store and a filter in the public discovery queries; do not purge production seed data until this exists. |
@@ -694,3 +694,5 @@ _Defects reported in manual QA (screenshots in docs/Issues/); none scheduled yet
   progress · 15 pending of 145).
 
 - **December 23, 2026 (admin redirect loop fixed):** dashboard/page.tsx redirects an admin-role user to /dashboard/admin only when isMarketplaceAdmin passes; otherwise it shows an 'Admin access isn't enabled for this account' message instead of looping. Admin authorization is unchanged. Verified: tsc, lint baseline, build, and two signed-in localhost checks by the owner (email left off BRAIDEL_ADMIN_EMAILS shows the message; normal list opens the admin portal). Overall: 127 done · 4 in progress · 14 pending of 145.
+
+- **December 23, 2026 (test suite, PR A):** npm test runs 22 unit tests (node:test + tsx, no new dependencies) for payment splits, booking availability, Clerk re-linking, review reminder timing and the CMS sanitizer; the last two rules moved unchanged into src/lib/review-reminder-domain.ts and cms-sanitize.ts. .github/workflows/ci.yml runs type-check and tests on pull requests. Remaining (PR B): Playwright smoke tests for the public routes. Verified: 22/22 pass locally (owner confirmed), tsc, lint baseline, build, and the CI steps rehearsed in a clean copy.
