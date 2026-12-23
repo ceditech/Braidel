@@ -374,7 +374,7 @@ accurate. Both pages are protected routes (auth required).
 ## 9. Status & What's Next
 
 **Phase 1 workforce workflows are largely complete. The tracker computes ~89%
-overall (127 done, 5 in progress, 13 pending of 145 items; phase 2 booking is
+overall (128 done, 4 in progress, 14 pending of 146 items; phase 2 booking is
 100%, phase 1 ~89%) as of December 23, 2026.** Both
 marketplace sides are navigable, with public discovery, opportunities,
 applications/applicants, style catalog, and dashboard summaries now DB-backed.
