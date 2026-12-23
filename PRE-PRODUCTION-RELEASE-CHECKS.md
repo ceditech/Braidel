@@ -216,6 +216,8 @@ Production must not launch until every item in this section is complete.
       maps uploaded, a browser test error from braidel.com arrived, and "Prevent
       Storing of IP Addresses" is on. The live privacy page names Sentry.
       *(December 23, 2026.)*
+- [ ] Rate limiting: migration 0025 applied to production **before** the code
+      is deployed, then the counters confirmed to record after release.
 - [ ] Uptime workflow runs green on GitHub and failure emails are enabled for
       the owner's account. *(December 23, 2026: manual run green and failure emails confirmed on.
       Still open: no scheduled run had started yet.)*

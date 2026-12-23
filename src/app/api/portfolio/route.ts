@@ -10,6 +10,7 @@ import {
   storePortfolioFile,
   validatePortfolioFile,
 } from "@/lib/portfolio-storage";
+import { rateLimited } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 
@@ -22,6 +23,9 @@ export async function POST(req: NextRequest) {
   if (!clerkUser) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
+
+  const blocked = await rateLimited("portfolioUpload", clerkUser.id);
+  if (blocked) return blocked;
 
   const formData = await req.formData().catch(() => null);
   const file = formData?.get("file");

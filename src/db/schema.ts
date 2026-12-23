@@ -1668,3 +1668,9 @@ export const cmsSectionsRelations = relations(cmsSections, ({ one }) => ({
     references: [cmsPages.id],
   }),
 }));
+
+export const rateLimitCounters = pgTable("rate_limit_counters", {
+  key: text("key").primaryKey(),
+  count: integer("count").notNull(),
+  windowStartedAt: timestamp("window_started_at", { withTimezone: true }).notNull().defaultNow(),
+});
