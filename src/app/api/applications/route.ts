@@ -4,12 +4,16 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/db";
 import { applications, braiders, opportunities, salons, users } from "@/db/schema";
 import { createNotification } from "@/lib/notifications";
+import { rateLimited } from "@/lib/rate-limit";
 
 export async function POST(req: NextRequest) {
   const clerkUser = await currentUser();
   if (!clerkUser) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
+
+  const blocked = await rateLimited("application", clerkUser.id);
+  if (blocked) return blocked;
 
   const body = await req.json();
   const opportunitySlug = typeof body.opportunitySlug === "string" ? body.opportunitySlug : "";

@@ -10,6 +10,7 @@ import {
   users,
 } from "@/db/schema";
 import { relinkClerkIdentityByEmail } from "@/lib/clerk-sync";
+import { rateLimited } from "@/lib/rate-limit";
 
 type UserRole = typeof users.$inferInsert.role;
 
@@ -18,6 +19,9 @@ export async function POST(req: NextRequest) {
   if (!clerkUser) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
+
+  const blocked = await rateLimited("onboarding", clerkUser.id);
+  if (blocked) return blocked;
 
   const { role } = (await req.json()) as { role?: UserRole };
   if (role !== "salon_owner" && role !== "braider" && role !== "client") {

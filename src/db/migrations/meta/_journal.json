@@ -169,6 +169,13 @@
       "when": 1788139839001,
       "tag": "0024_widen_admin_actions_target_type",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1798061994092,
+      "tag": "0025_add_rate_limit_counters",
+      "breakpoints": true
     }
   ]
 }
