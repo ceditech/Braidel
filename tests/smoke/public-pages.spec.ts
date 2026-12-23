@@ -39,3 +39,9 @@ test("the sign-in page shows its form", async ({ page }) => {
   await page.goto("/sign-in");
   await expect(page.locator('input[name="identifier"]')).toBeVisible();
 });
+
+test("the health check reports the app and database as up", async ({ request }) => {
+  const response = await request.get("/api/health?db=1");
+  expect(response.status()).toBe(200);
+  expect(await response.json()).toEqual({ ok: true, database: "up" });
+});

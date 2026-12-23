@@ -5,7 +5,7 @@
 > [`src/lib/roadmap.ts`](../src/lib/roadmap.ts). This markdown is a point-in-time
 > snapshot — regenerate it when the roadmap changes.
 
-**Overall: ~90% complete** (129 done · 4 in progress · 13 pending of 146) · Legend: ✅ Done · 🔄 In progress · ⬜ Pending · ⛔ Blocked
+**Overall: ~90% complete** (129 done · 5 in progress · 12 pending of 146) · Legend: ✅ Done · 🔄 In progress · ⬜ Pending · ⛔ Blocked
 
 > All work follows the [STABLE Framework](../STABLE_FRAMEWORK.md) — surgical &
 > SOLID, testable & traceable, architecture-aligned & available, balanced for
@@ -24,7 +24,7 @@
 
 | Phase | Focus | Done | In progress | % |
 |-------|-------|------|--------------|---|
-| **Phase 1** | Workforce & Staffing | 82 / 91 | 1 | ~91% |
+| **Phase 1** | Workforce & Staffing | 82 / 91 | 2 | ~91% |
 | **Phase 2** | Client Booking | 21 / 21 | 0 | 100% |
 | **Phase 3** | Online Payments | 6 / 7 | 1 | ~93% |
 | **Phase 4** | Reputation & Verification | 20 / 26 | 2 | ~81% |
@@ -298,7 +298,7 @@ _Launch gates and operational risk, ordered by risk (from the November 9, 2026 a
 | ⬜ | Triage dev-tooling dependency advisories (npm audit, dev only) | Low | 1 | After the production audit reached 0 (November 10, 2026), npm audit including dev dependencies still lists 14 (11 moderate, 3 high): the drizzle-kit/esbuild chain, typescript-eslint, brace-expansion, browserslist, and js-yaml. None are shipped to production. The suggested npm audit fix --force would downgrade drizzle-kit to 0.18.1, so use targeted in-range updates instead. |
 | ✅ | Automated test suite (domain unit tests + smoke tests) | High | 1 | Done December 23, 2026. PR A: npm test runs 22 unit tests (node:test + tsx) and CI runs type-check and tests on pull requests; the owner also confirmed saving a CMS draft and loading notifications after the two rules moved. PR B: npm run test:smoke runs 15 read-only Playwright checks of the public pages, the signed-out dashboard redirect and the sign-in form; 15/15 passed locally and against braidel.com. Smoke tests are not in CI yet (that needs Clerk and database secrets in GitHub). One-time setup per machine: npx playwright install chromium. |
 | ✅ | Patch new production advisories (cross-spawn, ws) | High | 1 | Done December 23, 2026. Targeted lockfile update: ws 8.21.1 to 8.23.4 and cross-spawn 7.0.6 to 7.1.2. npm audit --omit=dev is back to 0. Verified: tsc, lint baseline, 22 unit tests, build, smoke tests, and the booking lifecycle check on the development database (ws carries booking transactions). No code changes. |
-| ⬜ | Error monitoring, uptime alerting, and rate limiting | High | 1 | None exist. Add runtime error monitoring and uptime checks, and rate-limit public and write routes (applications, messages, onboarding, portfolio upload). |
+| 🔄 | Error monitoring, uptime alerting, and rate limiting | High | 1 | PR A (uptime) done December 23, 2026: public /api/health (app; ?db=1 adds a database query, 503 without details on failure) and .github/workflows/uptime.yml, which checks braidel.com four times an hour with the database hourly to spare Neon compute. A failed run is the alert. Verified: 25 unit tests, 16 smoke tests, owner check on localhost; the schedule starts after merge. Remaining: PR B error monitoring (needs a service account), PR C rate limiting. |
 | ⬜ | Clear lint debt | Medium | 1 | npm run lint exits with 2 errors and 60 warnings. Both errors are in the Braidel Design System/ reference folder, which is not part of the app; exclude it from lint or fix it so CI can require a clean lint. |
 | ⬜ | Admin toggle to show or hide seeded demo profiles on public pages | Medium | 4 | Seeded demo braiders and salons (clerk_id starting 'seed_') currently appear next to real profiles in public discovery. Decision (November 9, 2026): keep them as demo content for now, but give admins a switch to hide them (production-like checks) or display them (testing). Needs a small persisted settings store and a filter in the public discovery queries; do not purge production seed data until this exists. |
 
@@ -704,3 +704,5 @@ _Defects reported in manual QA (screenshots in docs/Issues/); none scheduled yet
   128 done · 4 in progress · 14 pending of 146.
 
 - **December 23, 2026 (cross-spawn and ws patched):** Targeted lockfile update: ws 8.21.1 to 8.23.4 and cross-spawn 7.0.6 to 7.1.2. npm audit --omit=dev is back to 0. Verified: tsc, lint baseline, 22 unit tests, build, smoke tests, and the booking lifecycle check on the development database (ws carries booking transactions). No code changes. Overall: 129 done · 4 in progress · 13 pending of 146.
+
+- **December 23, 2026 (uptime check, monitoring PR A):** public /api/health (app; ?db=1 adds a database query, 503 without details on failure) and .github/workflows/uptime.yml, which checks braidel.com four times an hour with the database hourly to spare Neon compute. A failed run is the alert. Verified: 25 unit tests, 16 smoke tests, owner check on localhost; the schedule starts after merge. Remaining: PR B error monitoring (needs a service account), PR C rate limiting. Overall: 129 done · 5 in progress · 12 pending of 146.

@@ -1,0 +1,26 @@
+name: Uptime
+
+# A failed run is the alert. The database is checked hourly only, so the pings
+# do not use up Neon's monthly compute allowance.
+on:
+  schedule:
+    - cron: "7,22,37 * * * *" # app
+    - cron: "52 * * * *" # app and database
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check braidel.com
+        env:
+          HEALTH_QUERY: ${{ github.event.schedule == '7,22,37 * * * *' && '' || '?db=1' }}
+        run: |
+          check() {
+            curl --fail --silent --show-error --max-time 30 --retry 2 --retry-delay 20 --retry-all-errors --output /dev/null "$1" || { echo "::error::$1 is failing"; exit 1; }
+          }
+          check "https://www.braidel.com/privacy"
+          check "https://www.braidel.com/api/health$HEALTH_QUERY"

@@ -21,6 +21,7 @@ const isPublicRoute = createRouteMatcher([
   "/admin/setup(.*)",
   "/account-suspended(.*)",
   "/api/webhooks/clerk(.*)",
+  "/api/health",
 ]);
 
 export default clerkMiddleware(async (auth, req) => {

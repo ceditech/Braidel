@@ -212,6 +212,8 @@ Production must not launch until every item in this section is complete.
       requirement and confirm the old development Clerk app is retired.)*
 - [x] Unit tests for payment, availability, re-link, reminder and content rules
       pass with `npm test`. *(22 of 22, December 23, 2026.)*
+- [ ] Uptime workflow runs green on GitHub and failure emails are enabled for
+      the owner's account. *(Added December 23, 2026; confirm after merge.)*
 - [ ] Before each release, run `npm run test:smoke` locally and against the
       live site (`SMOKE_BASE_URL`). One-time per machine:
       `npx playwright install chromium`. *(15 of 15 on both, December 23, 2026.)*
