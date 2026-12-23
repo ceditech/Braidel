@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "node --conditions=react-server --import tsx --test tests/unit/*.test.ts",
+    "test:smoke": "playwright test",
     "db:generate": "drizzle-kit generate",
     "db:target": "tsx scripts/db-target.ts",
     "verify:clerk-link": "tsx scripts/verify-clerk-link.ts",
@@ -28,6 +29,7 @@
     "ws": "^8.21.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
