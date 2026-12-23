@@ -218,9 +218,12 @@ Production must not launch until every item in this section is complete.
       *(December 23, 2026.)*
 - [ ] Rate limiting: migration 0025 applied to production **before** the code
       is deployed, then the counters confirmed to record after release.
-- [ ] Uptime workflow runs green on GitHub and failure emails are enabled for
-      the owner's account. *(December 23, 2026: manual run green and failure emails confirmed on.
-      Still open: no scheduled run had started yet.)*
+- [x] An outside monitor watches braidel.com: Sentry "Uptime: braidel.com
+      health" on `/api/health`, checks passing. *(December 23, 2026.)*
+- [ ] A downtime alert email has been seen to arrive.
+- [ ] The GitHub uptime workflow (includes the hourly database check) has run
+      on its schedule. Manual run green and failure emails on; no scheduled run
+      yet. *(December 23, 2026.)*
 - [ ] Before each release, run `npm run test:smoke` locally and against the
       live site (`SMOKE_BASE_URL`). One-time per machine:
       `npx playwright install chromium`. *(15 of 15 on both, December 23, 2026.)*
