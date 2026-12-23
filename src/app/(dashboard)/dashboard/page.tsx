@@ -12,6 +12,9 @@ import {
   getAdminPreviewRole,
   previewRoleToDbRole,
 } from "@/lib/authenticated-user";
+import { isMarketplaceAdmin } from "@/lib/admin-auth";
+import { Alert } from "@/components/ui/Alert";
+import pageStyles from "./DashboardPages.module.css";
 import { DashboardClient } from "./DashboardClient";
 import { redirect } from "next/navigation";
 
@@ -21,7 +24,19 @@ export default async function DashboardPage() {
   const user = await requireOnboardedUser();
 
   const previewRole = user.role === "admin" ? await getAdminPreviewRole() : null;
-  if (user.role === "admin" && !previewRole) redirect("/dashboard/admin");
+  if (user.role === "admin" && !previewRole) {
+    // Redirect only when the admin portal will accept this user: it sends
+    // everyone else back here, which would loop.
+    if (isMarketplaceAdmin(user)) redirect("/dashboard/admin");
+    return (
+      <div className={pageStyles.page}>
+        <Alert variant="warning" title="Admin access isn't enabled for this account">
+          Your account has the admin role, but its email isn&apos;t on the admin
+          list. Ask the site owner to add it, then reload this page.
+        </Alert>
+      </div>
+    );
+  }
   const effectiveRole = previewRole ? previewRoleToDbRole(previewRole) : user.role;
 
   let salonOpportunities: OpportunityDTO[] = [];
