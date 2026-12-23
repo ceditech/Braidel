@@ -212,6 +212,10 @@ Production must not launch until every item in this section is complete.
       requirement and confirm the old development Clerk app is retired.)*
 - [x] Unit tests for payment, availability, re-link, reminder and content rules
       pass with `npm test`. *(22 of 22, December 23, 2026.)*
+- [ ] Sentry in production: set `NEXT_PUBLIC_SENTRY_DSN` and `SENTRY_AUTH_TOKEN`
+      in Vercel, redeploy, confirm an error from braidel.com arrives with a
+      readable stack trace, turn on "Prevent Storing of IP Addresses", and name
+      Sentry in any published privacy text.
 - [ ] Uptime workflow runs green on GitHub and failure emails are enabled for
       the owner's account. *(Added December 23, 2026; confirm after merge.)*
 - [ ] Before each release, run `npm run test:smoke` locally and against the
