@@ -14,7 +14,7 @@ export const privacyContent: {
     },
     {
       heading: "3. What we share",
-      body: "Your public profile information (like your name, portfolio, and reviews) is visible to other users as part of using the marketplace. We don't sell your personal information to third parties.",
+      body: "Your public profile information (like your name, portfolio, and reviews) is visible to other users as part of using the marketplace. We don't sell your personal information to third parties. We use Sentry, an error-monitoring service, to receive technical error reports so we can find and fix problems.",
     },
     {
       heading: "4. Data security",
