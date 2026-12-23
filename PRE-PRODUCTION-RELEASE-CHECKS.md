@@ -210,6 +210,9 @@ Production must not launch until every item in this section is complete.
       2026: domain braidel.com verified, Google + email code/password sign-in,
       admin signed in on braidel.com. Open: turn off the unused Username
       requirement and confirm the old development Clerk app is retired.)*
+- [x] An admin-role account missing from `BRAIDEL_ADMIN_EMAILS` sees a clear
+      message, not a redirect loop. *(Checked on localhost December 23, 2026;
+      admin with a listed email still reaches the portal.)*
 - [x] Configure `BRAIDEL_ADMIN_EMAILS` in production. *(The admin portal and
       "Preview as" mode are in use on `braidel.com`; seen in the August 30, 2026
       issue screenshots.)*
